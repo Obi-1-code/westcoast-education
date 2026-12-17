@@ -8,7 +8,7 @@ export const courses = [
         duration: 2,
         price: 5900,
         formats: ["Klassrum", "Distans"],
-        imageUrl: "images/javascript.jpg",
+        imageUrl: "images/javascript-bild.webp",
         startDate: "2027-02-08",
         isPopular: true,
         description: "Lär dig grunderna i JavaScript och skapa interaktiva webbapplikationer."
@@ -20,7 +20,7 @@ export const courses = [
         duration: 3,
         price: 6500,
         formats: ["Distans"],
-        imageUrl: "images/html-css.jpg",
+        imageUrl: "images/htmlcss-bild.webp",
         startDate: "2027-03-15",
         isPopular: true,
         description: "Lär dig bygga och designa moderna webbplatser med HTML och CSS."
@@ -32,7 +32,7 @@ export const courses = [
         duration: 5,
         price: 11900,
         formats: ["Klassrum", "Distans"],
-        imageUrl: "images/frontend.jpg",
+        imageUrl: "images/frontend-bild.jpg",
         startDate: "2027-04-12",
         isPopular: false,
         description: "Utveckla dina kunskaper inom frontend och skapa kompletta webbapplikationer."
@@ -44,7 +44,7 @@ export const courses = [
         duration: 2,
         price: 5400,
         formats: ["Klassrum"],
-        imageUrl: "images/ux-design.jpg",
+        imageUrl: "images/uxdesign-bild.webp",
         startDate: "2027-05-10",
         isPopular: false,
         description: "Lär dig grunderna i användarupplevelse och användargränssnitt."
@@ -56,7 +56,7 @@ export const courses = [
     duration: 3,
     price: 7900,
     formats: ["Klassrum", "Distans"],
-    imageUrl: "images/react.jpg",
+    imageUrl: "images/react-bild.webp",
     startDate: "2027-06-07",
     isPopular: true,
     description: "Lär dig grunderna i React och hur du bygger moderna och interaktiva användargränssnitt."
@@ -68,7 +68,7 @@ export const courses = [
     duration: 4,
     price: 9900,
     formats: ["Distans"],
-    imageUrl: "images/nodejs.jpg",
+    imageUrl: "images/nodejs-bild.webp",
     startDate: "2027-06-21",
     isPopular: false,
     description: "Lär dig utveckla serversidiga applikationer med Node.js och förstå grunderna i backendutveckling."
