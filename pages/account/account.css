@@ -1,0 +1,109 @@
+
+@import '../../assets/site.css';
+@import '../../assets/navbar.css';
+@import '../../assets/colors.css';
+@import '../../assets/utilities.css';
+
+
+/* Account page */
+.account-container {
+    padding: 1rem 2rem 3rem;
+}
+
+
+/* Login and registration layout */
+#account-forms {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+
+/* Account panels */
+.account-panel {
+    padding: 2rem;
+    background: var(--background-light);
+    color: var(--text-color-dark);
+    border: 1px solid var(--text-color-light);
+    border-radius: 1rem;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+}
+
+.account-panel h2 {
+    margin-bottom: 0.5rem;
+}
+
+.account-panel p {
+    margin-bottom: 1rem;
+}
+
+
+/* Form fields */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin-bottom: 1rem;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.4rem;
+    font-size: 1rem;
+}
+
+
+/* Form buttons */
+.account-panel .btn {
+    background: var(--primary-color);
+}
+
+.account-panel .btn:hover {
+    background: var(--text-color-active);
+    color: var(--text-color-light);
+}
+
+.account-panel button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* Messages */
+.message {
+    margin-top: 1rem;
+    color: var(--text-color-active);
+}
+
+
+/* Logged in account */
+#account-view {
+    max-width: 600px;
+    margin: 2rem auto;
+}
+
+#account-view h2 {
+    color: var(--primary-color);
+}
+
+
+/* Hidden elements */
+[hidden] {
+    display: none !important;
+}
+
+
+/* Responsive layout */
+@media (max-width: 768px) {
+
+    #account-forms {
+        grid-template-columns: 1fr;
+    }
+
+    .account-container {
+        padding: 1rem;
+    }
+}

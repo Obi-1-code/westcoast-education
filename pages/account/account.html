@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mitt konto | Westcoast Education</title>
+
+    <link rel="stylesheet" href="./account.css">
+    <script type="module" src="./account.js"></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav>
+            <div class="container">
+                <ul class="menu">
+
+                    <li class="logo">
+                        <a class="sub-title" href="../../index.html">
+                            Westcoast Education
+                        </a>
+                    </li>
+
+                    <li class="toggle">
+                        <input class="menu-btn" type="checkbox" id="menu-btn">
+
+                        <label class="menu-icon" for="menu-btn">
+                            <span class="nav-icon"></span>
+                        </label>
+                    </li>
+
+                    <li class="menu-item">
+                        <a href="../../index.html">Startsida</a>
+                    </li>
+
+                    <li class="menu-item">
+                        <a href="../courses/courses.html">Våra kurser</a>
+                    </li>
+
+                    <li class="menu-item">
+                        <a class="active" href="./account.html">Mitt konto</a>
+                    </li>
+
+                    <li class="menu-item">
+                        <a href="../admin/admin.html">Administration</a>
+                    </li>
+
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- Main content -->
+    <main class="account-container">
+
+        <h1 class="page-title center-text mt-3">
+            Mitt konto
+        </h1>
+
+        <p class="center-text mt-2 mb-3">
+            Logga in eller skapa ett konto hos Westcoast Education.
+        </p>
+
+
+        <!-- Login and registration -->
+        <section id="account-forms">
+
+            <!-- Login -->
+            <section class="account-panel">
+
+                <h2>Logga in</h2>
+
+                <p>Välj ditt registrerade konto.</p>
+
+                <form id="login-form">
+
+                    <div class="form-group">
+                        <label for="user-select">Välj användare</label>
+
+                        <select id="user-select" required>
+                            <option value="">Välj ett konto</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn" id="login-button">
+                        Logga in
+                    </button>
+
+                </form>
+
+                <p id="login-message" class="message"></p>
+
+            </section>
+
+
+            <!-- Create account -->
+            <section class="account-panel">
+
+                <h2>Skapa konto</h2>
+
+                <p>Fyll i dina uppgifter för att registrera dig.</p>
+
+                <form id="create-account-form">
+
+                    <div class="form-group">
+                        <label for="name">Namn</label>
+                        <input type="text" id="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Faktureringsadress</label>
+                        <input type="text" id="address" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-postadress</label>
+                        <input type="email" id="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Telefonnummer</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+
+                    <button type="submit" class="btn">
+                        Skapa konto
+                    </button>
+
+                </form>
+
+                <p id="create-account-message" class="message"></p>
+
+            </section>
+
+        </section>
+
+
+        <!-- Logged in account -->
+        <section id="account-view" class="account-panel" hidden>
+
+            <h2 id="welcome-message"></h2>
+
+            <p id="account-name"></p>
+            <p id="account-email"></p>
+            <p id="account-address"></p>
+            <p id="account-phone"></p>
+
+            <button type="button" class="btn" id="logout-button">
+                Logga ut
+            </button>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

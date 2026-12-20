@@ -47,6 +47,40 @@ const initApp = () => {
         formatSelect.appendChild(option);
     });
 
+
+    // Get booking elements
+    const bookButton = document.querySelector("#book-course-button");
+    const bookingMessage = document.querySelector("#booking-message");
+
+    // Handle booking button
+    bookButton.addEventListener("click", () => {
+
+        const selectedFormat = formatSelect.value;
+
+        // Check if a format has been selected
+        if (!selectedFormat) {
+            bookingMessage.textContent = "Välj ett kursformat först.";
+            return;
+        }
+
+        // Check if a user is logged in
+        const currentUserId = localStorage.getItem("currentUserId");
+
+        if (!currentUserId) {
+            bookingMessage.innerHTML = `
+                Du måste <a href="../account/account.html">logga in eller skapa ett konto</a>
+                innan du kan boka en kurs.
+            `;
+            return;
+        }
+
+        // Navigate to the booking page
+        window.location.href =
+            `../booking/booking.html?courseId=${course.id}&format=${selectedFormat}`;
+
+    });
+
+
     console.log("Selected course:", course);
 };
 
@@ -96,6 +130,11 @@ function createDisplay(course) {
                     </option>
                 </select>
 
+                <button type="button" id="book-course-button" class="btn">
+                Gå vidare till bokning
+                </button>
+
+                <p id="booking-message"></p>
             </div>
         </section>
     `;
