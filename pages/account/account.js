@@ -5,10 +5,13 @@ import {
     initializeStorage
 } from "../../scripts/storage.js";
 
-import { users as initialUsers } from "../../data/data.js";
+import {
+    users as initialUsers,
+    courses as initialCourses,
+    bookings as initialBookings
+} from "../../data/data.js";
 
 
-// Get HTML elements
 const accountForms = document.querySelector("#account-forms");
 const accountView = document.querySelector("#account-view");
 
@@ -24,14 +27,15 @@ const createAccountMessage = document.querySelector("#create-account-message");
 const logoutButton = document.querySelector("#logout-button");
 
 
-// Initialize the application
 const initApp = () => {
 
     initializeStorage("users", initialUsers);
+    initializeStorage("courses", initialCourses);
+    initializeStorage("bookings", initialBookings);
 
     populateUsers();
 
-    // Check if a user is already logged in
+
     const currentUserId = localStorage.getItem("currentUserId");
 
     if (currentUserId) {
@@ -50,9 +54,6 @@ const initApp = () => {
     }
 };
 
-
-// Populate the user dropdown
-// Populate the user dropdown
 const populateUsers = () => {
 
     const users = getFromStorage("users");
@@ -74,7 +75,6 @@ const populateUsers = () => {
 };
 
 
-// Handle account registration
 const handleCreateAccount = (event) => {
 
     event.preventDefault();
@@ -89,7 +89,6 @@ const handleCreateAccount = (event) => {
         phone: document.querySelector("#phone").value.trim()
     };
 
-    // Check if the email is already registered
     const existingUser = users.find(
         user => user.email.toLowerCase() === newUser.email.toLowerCase()
     );
@@ -100,10 +99,10 @@ const handleCreateAccount = (event) => {
         return;
     }
 
-    // Save the new user
+
     addToStorage(newUser, "users");
 
-    // Log in the new user
+
     localStorage.setItem("currentUserId", newUser.id);
 
     createAccountForm.reset();
@@ -114,7 +113,7 @@ const handleCreateAccount = (event) => {
 };
 
 
-// Handle login
+
 const handleLogin = (event) => {
 
     event.preventDefault();
@@ -140,7 +139,6 @@ const handleLogin = (event) => {
 };
 
 
-// Display the logged in user
 const displayAccount = (user) => {
 
     accountForms.hidden = true;
@@ -160,10 +158,76 @@ const displayAccount = (user) => {
 
     document.querySelector("#account-phone").textContent =
         `Telefonnummer: ${user.phone}`;
+
+    displayBookingHistory(user);
 };
 
 
-// Handle logout
+const displayBookingHistory = (user) => {
+
+    const bookingList = document.querySelector("#booking-list");
+
+    const bookings = getFromStorage("bookings");
+    const courses = getFromStorage("courses");
+
+
+    const userBookings = bookings.filter(
+        booking => booking.userId === user.id
+    );
+
+
+    bookingList.innerHTML = "";
+
+    if (userBookings.length === 0) {
+
+        bookingList.textContent = "Du har inga bokningar ännu.";
+        return;
+    }
+
+    userBookings.forEach(booking => {
+
+        const course = courses.find(
+            course => course.id === booking.courseId
+        );
+
+        if (!course) {
+            return;
+        }
+
+        const bookingCard = document.createElement("article");
+
+        bookingCard.classList.add("booking-card");
+
+
+        const courseTitle = document.createElement("h4");
+        courseTitle.textContent = course.title;
+
+        const courseNumber = document.createElement("p");
+        courseNumber.textContent = `Kursnummer: ${course.courseNumber}`;
+
+        const courseFormat = document.createElement("p");
+        courseFormat.textContent = `Kursformat: ${booking.format}`;
+
+        const courseStart = document.createElement("p");
+        courseStart.textContent = `Kursstart: ${course.startDate}`;
+
+        const coursePrice = document.createElement("p");
+        coursePrice.textContent =
+            `Pris: ${course.price.toLocaleString("sv-SE")} kr`;
+
+
+        bookingCard.appendChild(courseTitle);
+        bookingCard.appendChild(courseNumber);
+        bookingCard.appendChild(courseFormat);
+        bookingCard.appendChild(courseStart);
+        bookingCard.appendChild(coursePrice);
+
+
+        bookingList.appendChild(bookingCard);
+
+    });
+};
+
 const handleLogout = () => {
 
     localStorage.removeItem("currentUserId");
@@ -178,7 +242,6 @@ const handleLogout = () => {
 };
 
 
-// Connect event listeners
 document.addEventListener("DOMContentLoaded", initApp);
 
 loginForm.addEventListener("submit", handleLogin);
