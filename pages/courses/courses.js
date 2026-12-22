@@ -22,10 +22,15 @@ const initApp = () => {
 
     const courses = getFromStorage("courses");
 
-    displayCourses(courses);
+    const activeCourses = courses.filter(
+        course => course.isActive !== false
+);
+
+    displayCourses(activeCourses);
 };
 
 const displayCourses = (courses) => {
+    courseGallery.innerHTML = "";
 
     courses.forEach(course => {
 

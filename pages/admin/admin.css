@@ -1,0 +1,168 @@
+
+@import '../../assets/site.css';
+@import '../../assets/navbar.css';
+@import '../../assets/colors.css';
+@import '../../assets/utilities.css';
+
+
+/* Admin page */
+body {
+    background: var(--background-primary);
+}
+
+.admin-container {
+    padding: 2rem;
+}
+
+#admin-login {
+    max-width: 500px;
+    margin: 3rem auto;
+    padding: 2rem;
+}
+
+#admin-login p {
+    margin: 1.5rem 0;
+}
+
+
+.admin-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+
+.admin-section {
+    margin-bottom: 2rem;
+    padding: 2rem;
+    color: var(--text-color-dark);
+    background: var(--background-light);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+}
+
+.admin-section h2 {
+    margin-bottom: 0.5rem;
+}
+
+.admin-section > p {
+    margin-bottom: 1.5rem;
+}
+
+
+#bookings-list,
+#course-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.admin-card {
+    padding: 1.2rem;
+    background: var(--background-light);
+    border: 1px solid var(--border-color);
+    border-radius: 0.7rem;
+}
+
+.admin-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.admin-card p {
+    text-align: left;
+    margin-bottom: 0.3rem;
+}
+
+
+.delete-button {
+    margin-top: 1rem;
+    background: #a83232;
+}
+
+.delete-button:hover {
+    background: #d64242;
+    color: #fff;
+}
+
+
+/* Course form */
+#add-course-form {
+    max-width: 700px;
+    margin-top: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+}
+
+.form-group input:not([type="checkbox"]),
+.form-group textarea {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.4rem;
+    font-size: 1rem;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+
+.format-options {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.format-options label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+
+.form-group input[type="checkbox"] {
+    width: auto;
+}
+
+
+#course-message {
+    margin-top: 1rem;
+    color: var(--primary-color);
+}
+
+
+[hidden] {
+    display: none !important;
+}
+
+
+@media (max-width: 768px) {
+
+    .admin-container {
+        padding: 1rem;
+    }
+
+    #bookings-list,
+    #course-list {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .admin-section {
+        padding: 1rem;
+    }
+
+}

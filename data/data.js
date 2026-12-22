@@ -11,6 +11,7 @@ export const courses = [
         imageUrl: "images/javascript-bild.webp",
         startDate: "2027-02-08",
         isPopular: true,
+        isActive: true,
         description: "Lär dig grunderna i JavaScript och skapa interaktiva webbapplikationer."
     },
     {
@@ -23,6 +24,7 @@ export const courses = [
         imageUrl: "images/htmlcss-bild.webp",
         startDate: "2027-03-15",
         isPopular: true,
+        isActive: true,
         description: "Lär dig bygga och designa moderna webbplatser med HTML och CSS."
     },
     {
@@ -35,6 +37,7 @@ export const courses = [
         imageUrl: "images/frontend-bild.jpg",
         startDate: "2027-04-12",
         isPopular: false,
+        isActive: true,
         description: "Utveckla dina kunskaper inom frontend och skapa kompletta webbapplikationer."
     },
     {
@@ -47,6 +50,7 @@ export const courses = [
         imageUrl: "images/uxdesign-bild.webp",
         startDate: "2027-05-10",
         isPopular: false,
+        isActive: true,
         description: "Lär dig grunderna i användarupplevelse och användargränssnitt."
     },
     {
@@ -59,6 +63,7 @@ export const courses = [
     imageUrl: "images/react-bild.webp",
     startDate: "2027-06-07",
     isPopular: true,
+    isActive: true,
     description: "Lär dig grunderna i React och hur du bygger moderna och interaktiva användargränssnitt."
 },
 {
@@ -71,6 +76,7 @@ export const courses = [
     imageUrl: "images/nodejs-bild.webp",
     startDate: "2027-06-21",
     isPopular: false,
+    isActive: true,
     description: "Lär dig utveckla serversidiga applikationer med Node.js och förstå grunderna i backendutveckling."
 }
 ];

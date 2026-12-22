@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administration | Westcoast Education</title>
+
+    <link rel="stylesheet" href="./admin.css">
+    <script type="module" src="./admin.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <div class="container">
+                <ul class="menu">
+
+                    <li class="logo">
+                        <a class="sub-title" href="../../index.html">
+                            Westcoast Education
+                        </a>
+                    </li>
+
+                    <li class="toggle">
+                        <input class="menu-btn" type="checkbox" id="menu-btn">
+
+                        <label class="menu-icon" for="menu-btn">
+                            <span class="nav-icon"></span>
+                        </label>
+                    </li>
+
+                    <li class="menu-item">
+                        <a href="../../index.html">Startsida</a>
+                    </li>
+
+                    <li class="menu-item">
+                        <a href="../courses/courses.html">Våra kurser</a>
+                    </li>
+
+                    <li class="menu-item">
+                        <a href="../account/account.html">Mitt konto</a>
+                    </li>
+
+                    <li class="menu-item">
+                        <a class="active" href="./admin.html">Administration</a>
+                    </li>
+
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+
+    <main class="admin-container">
+
+
+        <section id="admin-login" class="admin-section center-text">
+
+            <h1 class="page-title">Administration</h1>
+
+            <p>Logga in för att administrera Westcoast Education.</p>
+
+            <button type="button" class="btn" id="admin-login-button">
+                Logga in
+            </button>
+
+        </section>
+
+
+        <section id="admin-panel" hidden>
+
+            <div class="admin-heading">
+                <h1 class="page-title">Administrationspanel</h1>
+
+                <button type="button" class="btn" id="admin-logout-button">
+                    Logga ut
+                </button>
+            </div>
+
+
+            <section class="admin-section">
+
+                <h2>Bokningsöversikt</h2>
+
+                <p>Här visas samtliga registrerade kursbokningar.</p>
+
+                <div id="bookings-list"></div>
+
+            </section>
+
+
+            <section class="admin-section">
+
+                <h2>Hantera kurser</h2>
+
+                <p>Här kan du se och aktivera/inaktivera kurser.</p>
+
+                <div id="course-list"></div>
+
+            </section>
+
+
+            <section class="admin-section">
+
+                <h2>Lägg till ny kurs</h2>
+
+                <form id="add-course-form">
+
+                    <div class="form-group">
+                        <label for="course-number">Kursnummer</label>
+                        <input type="text" id="course-number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="course-title">Kursnamn</label>
+                        <input type="text" id="course-title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="course-duration">Kurslängd (dagar)</label>
+                        <input type="number" id="course-duration" min="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="course-price">Pris (kr)</label>
+                        <input type="number" id="course-price" min="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="course-start-date">Kursstart</label>
+                        <input type="date" id="course-start-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="course-image">Bildsökväg</label>
+                        <input
+                            type="text"
+                            id="course-image"
+                            placeholder="images/min-kurs.webp"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="course-description">Kursbeskrivning</label>
+                        <textarea
+                            id="course-description"
+                            rows="4"
+                            required
+                        ></textarea>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>Tillgängliga kursformat</label>
+
+                        <div class="format-options">
+                            <label>
+                                <input
+                                    type="checkbox"
+                                    name="course-format"
+                                    value="Klassrum"
+                                >
+                                Klassrum
+                            </label>
+
+                            <label>
+                                <input
+                                    type="checkbox"
+                                    name="course-format"
+                                    value="Distans"
+                                >
+                                Distans
+                            </label>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="course-popular">
+                            Markera som populär kurs
+                        </label>
+                    </div>
+
+
+                    <button type="submit" class="btn">
+                        Lägg till kurs
+                    </button>
+
+                    <p id="course-message"></p>
+
+                </form>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
