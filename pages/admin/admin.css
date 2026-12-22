@@ -78,17 +78,11 @@ body {
     margin-bottom: 0.3rem;
 }
 
-
-.delete-button {
-    margin-top: 1rem;
-    background: #a83232;
+.admin-card .customer-name {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    font-weight: 700;
 }
-
-.delete-button:hover {
-    background: #d64242;
-    color: #fff;
-}
-
 
 /* Course form */
 #add-course-form {

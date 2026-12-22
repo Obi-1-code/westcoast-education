@@ -2,7 +2,7 @@
 import { createPageHeader } from "../../scripts/dom.js";
 import {
     getFromStorage,
-    initializeStorage
+    initializeStorage,
 } from "../../scripts/storage.js";
 
 import { courses as initialCourses } from "../../data/data.js";
@@ -13,6 +13,7 @@ const main = document.querySelector("main");
 const initApp = () => {
 
     initializeStorage("courses", initialCourses);
+    
     const courses = getFromStorage("courses");
 
     const courseId = location.search.split("=")[1];
@@ -23,6 +24,12 @@ const initApp = () => {
 
     if (!course) {
         detailsArea.textContent = "Kursen kunde inte hittas.";
+        return;
+    }
+
+    if (course.isActive === false) {
+        detailsArea.textContent =
+            "Den här kursen är inte längre tillgänglig för bokning.";
         return;
     }
 
@@ -38,7 +45,7 @@ const initApp = () => {
 
     const formatSelect = document.querySelector("#course-format");
 
-    course.formats.forEach(courseFormat => {
+    (course.formats || []).forEach(courseFormat => {
         const option = document.createElement("option");
 
         option.value = courseFormat;
@@ -104,8 +111,8 @@ function createDisplay(course) {
                 </div>
 
                 <div>
-                    <span>Kurslängd</span>
-                    <span>${course.duration} dagar</span>
+                    <span>Studietid</span>
+                    <span>${course.duration} studiedagar</span>
                 </div>
 
                 <div>

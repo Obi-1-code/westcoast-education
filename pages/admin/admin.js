@@ -3,6 +3,7 @@ import {
     getFromStorage,
     initializeStorage,
     addToStorage,
+    saveToStorage,
 } from "../../scripts/storage.js";
 
 import {
@@ -23,6 +24,11 @@ const courseList = document.querySelector("#course-list");
 
 const addCourseForm = document.querySelector("#add-course-form");
 const courseMessage = document.querySelector("#course-message");
+const courseFormTitle = document.querySelector("#course-form-title");
+const courseSubmitButton = document.querySelector("#course-submit-button");
+const cancelEditButton = document.querySelector("#cancel-edit-button");
+
+let editingCourseId = null;
 
 
 // Initialize the application
@@ -87,9 +93,13 @@ const displayBookings = () => {
             : "Kursnummer: Ej tillgängligt";
 
         const customerName = document.createElement("p");
-        customerName.textContent = user
-            ? `Kund: ${user.name}`
-            : "Kund: Saknas";
+        customerName.classList.add("customer-name");
+        customerName.textContent = user ? user.name : "Saknas";
+
+        const billingAddress = document.createElement("p");
+        billingAddress.textContent = user && user.address
+            ? `Faktureringsadress: ${user.address}`
+            : "Faktureringsadress: Saknas";
 
         const customerEmail = document.createElement("p");
         customerEmail.textContent = user
@@ -108,8 +118,9 @@ const displayBookings = () => {
         bookingDate.textContent = `Bokningsdatum: ${booking.bookingDate}`;
 
         bookingCard.appendChild(courseTitle);
-        bookingCard.appendChild(courseNumber);
         bookingCard.appendChild(customerName);
+        bookingCard.appendChild(courseNumber);
+        bookingCard.appendChild(billingAddress);
         bookingCard.appendChild(customerEmail);
         bookingCard.appendChild(courseFormat);
         bookingCard.appendChild(courseStart);
@@ -149,33 +160,30 @@ const displayCourses = () => {
             `Pris: ${course.price.toLocaleString("sv-SE")} kr`;
 
         const courseDuration = document.createElement("p");
-        courseDuration.textContent = `Längd: ${course.duration} dagar`;
+        courseDuration.textContent = `Studietid: ${course.duration} studiedagar`;
 
         const courseFormats = document.createElement("p");
         courseFormats.textContent =
             `Format: ${course.formats.join(" och ")}`;
 
-        // Create course status
         const isActive = course.isActive !== false;
 
         const courseStatus = document.createElement("p");
-
         courseStatus.textContent = isActive
             ? "Status: Aktiv"
             : "Status: Inaktiv";
 
-        // Create toggle button
-        const toggleButton = document.createElement("button");
+        const popularStatus = document.createElement("p");
+        popularStatus.textContent = course.isPopular
+            ? "Populär kurs: Ja"
+            : "Populär kurs: Nej";
 
-        toggleButton.type = "button";
-        toggleButton.classList.add("btn");
-
-        toggleButton.textContent = isActive
-            ? "Inaktivera kurs"
-            : "Aktivera kurs";
-
-        toggleButton.addEventListener("click", () => {
-            handleToggleCourse(course.id);
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.classList.add("btn");
+        editButton.textContent = "Ändra kursinformation";
+        editButton.addEventListener("click", () => {
+            handleEditCourse(course.id);
         });
 
         courseCard.appendChild(courseTitle);
@@ -184,15 +192,50 @@ const displayCourses = () => {
         courseCard.appendChild(courseDuration);
         courseCard.appendChild(courseFormats);
         courseCard.appendChild(courseStatus);
-        courseCard.appendChild(toggleButton);
+        courseCard.appendChild(popularStatus);
+        courseCard.appendChild(editButton);
         courseList.appendChild(courseCard);
 
     });
 };
 
 
-// Add a new course
-const handleAddCourse = (event) => {
+const handleEditCourse = (courseId) => {
+
+    const courses = getFromStorage("courses");
+    const course = courses.find(course => course.id === courseId);
+
+    if (!course) {
+        return;
+    }
+
+    editingCourseId = courseId;
+
+    document.querySelector("#course-number").value = course.courseNumber;
+    document.querySelector("#course-title").value = course.title;
+    document.querySelector("#course-duration").value = course.duration;
+    document.querySelector("#course-price").value = course.price;
+    document.querySelector("#course-start-date").value = course.startDate;
+    document.querySelector("#course-image").value = course.imageUrl;
+    document.querySelector("#course-description").value = course.description;
+    document.querySelector("#course-popular").checked = course.isPopular === true;
+    document.querySelector("#course-active").checked = course.isActive !== false;
+
+    document.querySelectorAll('input[name="course-format"]').forEach(format => {
+        format.checked = course.formats.includes(format.value);
+    });
+
+    courseFormTitle.textContent = "Ändra kursinformation";
+    courseSubmitButton.textContent = "Spara ändringar";
+    cancelEditButton.hidden = false;
+    courseMessage.textContent = "";
+
+    courseFormTitle.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+
+
+// Add a course or save course edits
+const handleSaveCourse = (event) => {
 
     event.preventDefault();
 
@@ -210,8 +253,7 @@ const handleAddCourse = (event) => {
         return;
     }
 
-    const newCourse = {
-        id: Date.now(),
+    const courseData = {
         courseNumber: document.querySelector("#course-number").value.trim(),
         title: document.querySelector("#course-title").value.trim(),
         duration: Number(document.querySelector("#course-duration").value),
@@ -220,13 +262,14 @@ const handleAddCourse = (event) => {
         imageUrl: document.querySelector("#course-image").value.trim(),
         startDate: document.querySelector("#course-start-date").value,
         isPopular: document.querySelector("#course-popular").checked,
-        isActive: true,
+        isActive: document.querySelector("#course-active").checked,
         description: document.querySelector("#course-description").value.trim()
     };
 
     const existingCourse = courses.find(
         course => course.courseNumber.toLowerCase() ===
-            newCourse.courseNumber.toLowerCase()
+            courseData.courseNumber.toLowerCase() &&
+            course.id !== editingCourseId
     );
 
     if (existingCourse) {
@@ -234,34 +277,38 @@ const handleAddCourse = (event) => {
         return;
     }
 
-    addToStorage(newCourse, "courses");
+    if (editingCourseId !== null) {
+        const updatedCourses = courses.map(course =>
+            course.id === editingCourseId
+                ? { ...course, ...courseData }
+                : course
+        );
 
-    addCourseForm.reset();
+        saveToStorage(updatedCourses, "courses");
+        handleCancelEdit();
+        courseMessage.textContent = "Kursändringarna har sparats.";
+    } else {
+        const newCourse = {
+            id: Date.now(),
+            ...courseData
+        };
 
-    courseMessage.textContent = "Kursen har lagts till.";
+        addToStorage(newCourse, "courses");
+        addCourseForm.reset();
+        courseMessage.textContent = "Kursen har lagts till.";
+    }
 
     displayCourses();
-
-    console.log("New course:", newCourse);
 };
 
 
-// Activate/Deactivate a course
-const handleToggleCourse = (courseId) => {
-
-    const courses = getFromStorage("courses");
-
-    const course = courses.find(
-        course => course.id === courseId
-    );
-
-    const isCurrentlyActive = course.isActive !== false;
-
-    course.isActive = !isCurrentlyActive;
-
-    localStorage.setItem("courses", JSON.stringify(courses));
-
-    displayCourses();
+const handleCancelEdit = () => {
+    editingCourseId = null;
+    addCourseForm.reset();
+    courseFormTitle.textContent = "Lägg till ny kurs";
+    courseSubmitButton.textContent = "Lägg till kurs";
+    cancelEditButton.hidden = true;
+    courseMessage.textContent = "";
 };
 
 
@@ -285,7 +332,8 @@ logoutButton.addEventListener("click", () => {
 
 
 // Connect form event
-addCourseForm.addEventListener("submit", handleAddCourse);
+addCourseForm.addEventListener("submit", handleSaveCourse);
+cancelEditButton.addEventListener("click", handleCancelEdit);
 
 
 // Start the application

@@ -56,16 +56,6 @@
 }
 
 
-/* Form buttons */
-.account-panel .btn {
-    background: var(--primary-color);
-}
-
-.account-panel .btn:hover {
-    background: var(--text-color-active);
-    color: var(--text-color-light);
-}
-
 .account-panel button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
@@ -125,6 +115,17 @@
 .booking-card p {
     text-align: left;
     margin-bottom: 0.2rem;
+}
+
+.cancel-booking-button {
+    margin-top: 0.7rem;
+    background: #a83232;
+    border-color: #a83232;
+}
+
+.cancel-booking-button:hover:not(:disabled) {
+    background: #d64242;
+    border-color: #d64242;
 }
 
 /* Responsive layout */

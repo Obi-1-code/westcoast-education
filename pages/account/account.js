@@ -2,7 +2,8 @@
 import {
     getFromStorage,
     addToStorage,
-    initializeStorage
+    initializeStorage,
+    removeFromStorage
 } from "../../scripts/storage.js";
 
 import {
@@ -108,8 +109,6 @@ const handleCreateAccount = (event) => {
     createAccountForm.reset();
 
     displayAccount(newUser);
-
-    console.log("New user:", newUser);
 };
 
 
@@ -135,7 +134,6 @@ const handleLogin = (event) => {
 
     displayAccount(user);
 
-    console.log("Logged in user:", user);
 };
 
 
@@ -190,30 +188,33 @@ const displayBookingHistory = (user) => {
             course => course.id === booking.courseId
         );
 
-        if (!course) {
-            return;
-        }
-
         const bookingCard = document.createElement("article");
 
         bookingCard.classList.add("booking-card");
 
 
         const courseTitle = document.createElement("h4");
-        courseTitle.textContent = course.title;
+        courseTitle.textContent = course
+            ? course.title
+            : "Kursen finns inte längre";
 
         const courseNumber = document.createElement("p");
-        courseNumber.textContent = `Kursnummer: ${course.courseNumber}`;
+        courseNumber.textContent = course
+            ? `Kursnummer: ${course.courseNumber}`
+            : "Kursnummer: Ej tillgängligt";
 
         const courseFormat = document.createElement("p");
         courseFormat.textContent = `Kursformat: ${booking.format}`;
 
         const courseStart = document.createElement("p");
-        courseStart.textContent = `Kursstart: ${course.startDate}`;
+        courseStart.textContent = course
+            ? `Kursstart: ${course.startDate}`
+            : "Kursstart: Ej tillgängligt";
 
         const coursePrice = document.createElement("p");
-        coursePrice.textContent =
-            `Pris: ${course.price.toLocaleString("sv-SE")} kr`;
+        coursePrice.textContent = course
+            ? `Pris: ${course.price.toLocaleString("sv-SE")} kr`
+            : "Pris: Ej tillgängligt";
 
 
         bookingCard.appendChild(courseTitle);
@@ -222,10 +223,34 @@ const displayBookingHistory = (user) => {
         bookingCard.appendChild(courseStart);
         bookingCard.appendChild(coursePrice);
 
+        const cancelButton = document.createElement("button");
+        cancelButton.type = "button";
+        cancelButton.classList.add("btn", "cancel-booking-button");
+        cancelButton.textContent = "Avboka kurs";
+        cancelButton.addEventListener("click", () => {
+            handleCancelBooking(booking.id, user);
+        });
+
+        bookingCard.appendChild(cancelButton);
+
 
         bookingList.appendChild(bookingCard);
 
     });
+};
+
+const handleCancelBooking = (bookingId, user) => {
+
+    const confirmed = window.confirm(
+        "Är du säker på att du vill avboka den här kursen?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    removeFromStorage(bookingId, "bookings");
+    displayBookingHistory(user);
 };
 
 const handleLogout = () => {

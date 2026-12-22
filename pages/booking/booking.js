@@ -4,7 +4,7 @@ import { createPageHeader } from "../../scripts/dom.js";
 import {
     getFromStorage,
     initializeStorage,
-    addToStorage
+    addToStorage,
 } from "../../scripts/storage.js";
 
 import {
@@ -80,7 +80,6 @@ const initApp = () => {
         handleBooking(course, user, selectedFormat);
     });
 
-    console.log("Booking information:", { course, user, selectedFormat });
 };
 
 function createDisplay(course, user, selectedFormat) {
@@ -90,68 +89,67 @@ function createDisplay(course, user, selectedFormat) {
             Tillbaka till kursen
         </a>
 
-        <section class="card">
-
+        <section class="card booking-card">
             <img src="../../${course.imageUrl}" alt="${course.title}">
 
-            <div class="info">
+            <div class="booking-layout">
+                <section class="course-information">
+                    <h2>${course.title}</h2>
 
-                <h2>${course.title}</h2>
+                    <div class="booking-detail">
+                        <span>Kursnummer</span>
+                        <span>${course.courseNumber}</span>
+                    </div>
 
-                <div>
-                    <span>Kursnummer</span>
-                    <span>${course.courseNumber}</span>
-                </div>
+                    <div class="booking-detail">
+                        <span>Studietid</span>
+                        <span>${course.duration} studiedagar</span>
+                    </div>
 
-                <div>
-                    <span>Kurslängd</span>
-                    <span>${course.duration} dagar</span>
-                </div>
+                    <div class="booking-detail">
+                        <span>Kursformat</span>
+                        <span>${selectedFormat}</span>
+                    </div>
 
-                <div>
-                    <span>Kursformat</span>
-                    <span>${selectedFormat}</span>
-                </div>
+                    <div class="booking-detail">
+                        <span>Kursstart</span>
+                        <span>${course.startDate}</span>
+                    </div>
 
-                <div>
-                    <span>Kursstart</span>
-                    <span>${course.startDate}</span>
-                </div>
+                    <div class="booking-detail">
+                        <span>Pris</span>
+                        <span>${course.price.toLocaleString("sv-SE")} kr</span>
+                    </div>
+                </section>
 
-                <div>
-                    <span>Pris</span>
-                    <span>${course.price.toLocaleString("sv-SE")} kr</span>
-                </div>
+                <section class="customer-information">
+                    <h2>Kunduppgifter</h2>
 
+                    <p class="customer-name">${user.name}</p>
 
-                <h3>Kunduppgifter</h3>
+                    <div class="booking-detail">
+                        <span>Faktureringsadress</span>
+                        <span>${user.address}</span>
+                    </div>
 
-                <div>
-                    <span>Namn</span>
-                    <span>${user.name}</span>
-                </div>
+                    <div class="booking-detail">
+                        <span>E-post</span>
+                        <span>${user.email}</span>
+                    </div>
 
-                <div>
-                    <span>Faktureringsadress</span>
-                    <span>${user.address}</span>
-                </div>
+                    <div class="booking-detail">
+                        <span>Telefonnummer</span>
+                        <span>${user.phone}</span>
+                    </div>
+                </section>
+            </div>
 
-                <div>
-                    <span>E-post</span>
-                    <span>${user.email}</span>
-                </div>
-
-                <div>
-                    <span>Telefonnummer</span>
-                    <span>${user.phone}</span>
-                </div>
-
+            <div class="booking-actions">
                 <button type="button" class="btn" id="confirm-booking-button">
                     Bekräfta bokning
                 </button>
 
                 <p id="booking-message"></p>
-
             </div>
         </section>
     `;
@@ -160,6 +158,12 @@ function createDisplay(course, user, selectedFormat) {
 }
 
 const handleBooking = (course, user, selectedFormat) => {
+
+    const bookingButton = document.querySelector("#confirm-booking-button");
+
+    if (bookingButton.disabled) {
+        return;
+    }
 
     const booking = {
         id: Date.now(),
@@ -172,7 +176,6 @@ const handleBooking = (course, user, selectedFormat) => {
 
     addToStorage(booking, "bookings");
 
-    const bookingButton = document.querySelector("#confirm-booking-button");
     const bookingMessage = document.querySelector("#booking-message");
 
     bookingButton.disabled = true;
@@ -181,7 +184,6 @@ const handleBooking = (course, user, selectedFormat) => {
     bookingMessage.textContent =
         "Tack! Din bokning har registrerats.";
 
-    console.log("New booking:", booking);
 };
 
 document.addEventListener("DOMContentLoaded", initApp);

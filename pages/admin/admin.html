@@ -97,7 +97,7 @@
 
                 <h2>Hantera kurser</h2>
 
-                <p>Här kan du se och aktivera/inaktivera kurser.</p>
+                <p>Här kan du se och ändra kursinformation.</p>
 
                 <div id="course-list"></div>
 
@@ -106,7 +106,7 @@
 
             <section class="admin-section">
 
-                <h2>Lägg till ny kurs</h2>
+                <h2 id="course-form-title">Lägg till ny kurs</h2>
 
                 <form id="add-course-form">
 
@@ -121,7 +121,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="course-duration">Kurslängd (dagar)</label>
+                        <label for="course-duration">Studietid (dagar)</label>
                         <input type="number" id="course-duration" min="1" required>
                     </div>
 
@@ -164,6 +164,7 @@
                                     type="checkbox"
                                     name="course-format"
                                     value="Klassrum"
+                                    checked
                                 >
                                 Klassrum
                             </label>
@@ -173,6 +174,7 @@
                                     type="checkbox"
                                     name="course-format"
                                     value="Distans"
+                                    checked
                                 >
                                 Distans
                             </label>
@@ -187,9 +189,20 @@
                         </label>
                     </div>
 
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="course-active" checked>
+                            Kursen är aktiv
+                        </label>
+                    </div>
 
-                    <button type="submit" class="btn">
+
+                    <button type="submit" class="btn" id="course-submit-button">
                         Lägg till kurs
+                    </button>
+
+                    <button type="button" class="btn" id="cancel-edit-button" hidden>
+                        Avbryt ändringar
                     </button>
 
                     <p id="course-message"></p>

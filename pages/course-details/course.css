@@ -20,6 +20,12 @@ body {
     border-bottom-right-radius: 0;
 }
 
+.details .card {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
 .info {
     display: flex;
     flex-direction: column;
@@ -40,21 +46,39 @@ body {
     font-weight: 500;
 }
 
-.course-format {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    width: 100%;
+.info {
+    align-items: center;
+    color: var(--text-color-dark);
+    background: var(--background-light);
 }
 
-.course-format select {
-    padding: 0.7rem;
+.info > div:not(.description):not(.course-format) {
+    display: grid;
+    grid-template-columns: minmax(8rem, 1fr) minmax(8rem, 1fr);
+    width: 100%;
+    padding: 0.7rem 1rem;
+    text-align: left;
+    background: var(--background-testimonial);
     border: 1px solid var(--border-color);
     border-radius: 0.5rem;
-    font-size: 1rem;
+}
+
+.info > div:not(.description):not(.course-format) span:last-child {
+    text-align: right;
+    font-weight: 600;
 }
 
 .info .description {
-    text-align: left;
+    width: 100%;
+    text-align: center;
     margin-bottom: 1rem;
+}
+
+.info #course-format {
+    width: 100%;
+    max-width: 20rem;
+}
+
+.info #book-course-button {
+    border: 2px solid var(--border-highlight-color);
 }

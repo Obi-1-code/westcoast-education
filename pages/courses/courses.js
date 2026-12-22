@@ -7,7 +7,7 @@ import {
 
 import {
     getFromStorage,
-    initializeStorage
+    initializeStorage,
 } from "../../scripts/storage.js";
 
 import { courses as initialCourses } from "../../data/data.js";
@@ -50,7 +50,7 @@ const displayCourses = (courses) => {
                 "course-info"
             ),
             createSpan(
-                `Längd: ${course.duration} dagar`,
+                `Studietid: ${course.duration} studiedagar`,
                 "course-info"
             ),
             createSpan(

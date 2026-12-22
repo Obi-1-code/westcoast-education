@@ -1,10 +1,26 @@
-@import url('https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Quicksand:wght@300..700&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 @import './colors.css';
 
 :root {
-  --max-width: 960px;
   --page-width: 1200px;
+  --max-width: var(--page-width);
+  --page-gutter: 1.25rem;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-1: 1rem;
+  --space-2: 2rem;
+  --space-3: 3rem;
+  --space-lg: 1.5rem;
+
+  --font-size-small: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-large: 1.125rem;
+  --font-size-h3: 1.25rem;
+  --font-size-h2: 1.625rem;
+  --font-size-h1: 2.25rem;
+
+  --card-radius: 1rem;
 }
 
 * {
@@ -14,12 +30,20 @@
   font-family: 'Poppins', sans-serif;
 }
 
+html {
+  font-size: 100%;
+}
+
 body {
+  min-height: 100vh;
+  color: var(--text-color-dark);
+  background-color: var(--background-primary);
+  font-size: var(--font-size-base);
   line-height: 1.6;
-  background-color: var(--background-light);
 }
 
 main {
+  width: calc(100% - 2 * var(--page-gutter));
   max-width: var(--page-width);
   margin: 0 auto;
 }
@@ -27,16 +51,36 @@ main {
 h1,
 h2,
 h3 {
-  font-weight: 400;
+  color: var(--primary-color);
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: var(--space-sm);
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+}
+
+h3 {
+  font-size: var(--font-size-h3);
+}
+
+p {
+  font-size: var(--font-size-base);
+  line-height: 1.65;
 }
 
 a {
   text-decoration: none;
 }
 
-section p {
-  font-size: 0.9rem;
-  text-align: center;
+img {
+  display: block;
+  max-width: 100%;
 }
 
 .grid-container {
@@ -49,27 +93,24 @@ section p {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  border: solid 2px var(--text-color-active);
-  background: none;
-  border-radius: 1rem;
-  box-shadow: 0px 0px 40px rgba(0, 0, 0, 0.7);
+  align-items: stretch;
+  width: 100%;
+  overflow: hidden;
+  color: var(--text-color-light);
+  background: var(--primary-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  box-shadow: 0 0.5rem 1.5rem rgba(22, 36, 86, 0.12);
 }
 
 .card img {
-  position: relative;
+  width: 100%;
   max-width: 100%;
-  border-radius: 1rem;
+  object-fit: cover;
 }
 
-/* MEDIA QUERIES */
-/* min-width: 768px */
 @media (min-width: 768px) {
-  section p {
-    font-size: 1rem;
-  }
-
-  section i {
-    font-size: 1.3rem;
+  :root {
+    --page-gutter: 1.5rem;
   }
 }

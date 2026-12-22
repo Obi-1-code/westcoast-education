@@ -4,9 +4,8 @@ header {
   position: sticky;
   z-index: 1;
   top: 0;
-  opacity: 0.9;
   background: var(--primary-color);
-  box-shadow: 0 0 12px 4px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 2px 12px rgba(22, 36, 86, 0.16);
 }
 
 nav {
@@ -18,14 +17,15 @@ nav ul {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-}
-
-nav ul {
   list-style: none;
 }
 
 nav ul li.logo {
   font-size: 1.6rem;
+}
+
+nav ul li.logo a.sub-title {
+  color: var(--text-color-light);
 }
 
 nav ul li.logo span {
@@ -45,20 +45,20 @@ nav ul li.menu-item {
 
 nav ul li a {
   display: block;
-  padding: 0.4rem 0.4rem;
+  padding: 0.4rem;
   color: var(--text-color-light);
 }
 
 nav ul li a:hover,
 nav ul li a.active {
-  color: var(--text-color-active);
+  color: var(--logo-color);
 }
 
 nav ul:has(li .menu-btn:checked) .menu-item {
   display: block;
 }
 
-/* Draw the hamburger menu */
+/* Hamburger menu */
 nav ul li .menu-btn {
   display: none;
 }
@@ -69,22 +69,22 @@ nav ul li .menu-icon {
 }
 
 nav ul li .menu-icon .nav-icon {
-  background-color: #fff;
-  display: block;
-  height: 2px;
-  width: 18px;
   position: relative;
+  display: block;
+  width: 18px;
+  height: 2px;
+  background-color: #fff;
   transition: background-color 0.2s ease-out;
 }
 
 nav ul li .menu-icon .nav-icon:before,
 nav ul li .menu-icon .nav-icon:after {
+  position: absolute;
+  display: block;
+  width: 100%;
+  height: 100%;
   background-color: #fff;
   content: '';
-  display: block;
-  height: 100%;
-  width: 100%;
-  position: absolute;
   transition: all 0.2s ease-out;
 }
 
@@ -96,27 +96,24 @@ nav ul li .menu-icon .nav-icon:after {
   top: 5px;
 }
 
-/* Animate the hamburger menu */
 nav ul li .menu-btn:checked ~ .menu-icon .nav-icon {
   background: transparent;
 }
 
 nav ul li .menu-btn:checked ~ .menu-icon .nav-icon::before {
-  transform: rotate(-45deg);
   top: 0;
+  transform: rotate(-45deg);
 }
 
 nav ul li .menu-btn:checked ~ .menu-icon .nav-icon::after {
-  transform: rotate(45deg);
   top: 0;
+  transform: rotate(45deg);
 }
 
-/* MEDIA QUERIES */
-/* min-width: 768px */
 @media (min-width: 768px) {
   nav ul {
-    align-items: center;
     flex-wrap: nowrap;
+    align-items: center;
   }
 
   nav ul li.menu-item {

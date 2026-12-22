@@ -39,3 +39,24 @@ export function initializeStorage(key, initialData) {
         saveToStorage(initialData, key);
     }
 }
+
+export function updateStoredCourses(initialCourses) {
+    const storedCourses = getFromStorage("courses");
+
+    const updatedCourses = storedCourses.map(storedCourse => {
+        const initialCourse = initialCourses.find(
+            course => course.id === storedCourse.id
+        );
+
+        if (!initialCourse) {
+            return storedCourse;
+        }
+
+        return {
+            ...initialCourse,
+            ...storedCourse
+        };
+    });
+
+    saveToStorage(updatedCourses, "courses");
+}
