@@ -46,7 +46,7 @@ body {
 
 .booking-detail {
     display: grid;
-    grid-template-columns: minmax(7rem, 1fr) minmax(7rem, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     width: 100%;
     padding: 0.6rem;
     background: var(--background-light);
@@ -54,9 +54,9 @@ body {
     border-radius: 0.4rem;
 }
 
-.booking-detail span:last-child {
-    text-align: right;
-    font-weight: 600;
+.booking-detail span {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .customer-name {
